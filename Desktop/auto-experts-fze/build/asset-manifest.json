@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/auto-experts/static/css/main.0d4a7c25.css",
+    "main.js": "/auto-experts/static/js/main.7bb75c89.js",
+    "static/media/Ford.jpg": "/auto-experts/static/media/Ford.b0b208e239acd1b1376c.jpg",
+    "static/media/GM.jpg": "/auto-experts/static/media/GM.a63266c0fff00388ac8e.jpg",
+    "static/media/Chrysler.png": "/auto-experts/static/media/Chrysler.67b39de264e8608a7825.png",
+    "index.html": "/auto-experts/index.html",
+    "main.0d4a7c25.css.map": "/auto-experts/static/css/main.0d4a7c25.css.map",
+    "main.7bb75c89.js.map": "/auto-experts/static/js/main.7bb75c89.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.0d4a7c25.css",
+    "static/js/main.7bb75c89.js"
+  ]
+}
