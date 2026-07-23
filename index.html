@@ -1,0 +1,2973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AUTO EXPERTS FZE — Genuine American Automotive Spare Parts</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ========================================
+               ROOT VARIABLES
+            ======================================== */
+        :root {
+            --primary: #071B33;
+            --secondary: #0E4DA4;
+            --accent: #D72638;
+            --gold: #C9A227;
+            --bg: #F7F9FC;
+            --dark: #0F172A;
+            --text: #1E293B;
+            --white: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --shadow-sm: 0 8px 32px rgba(7, 27, 51, 0.08);
+            --shadow-md: 0 16px 64px rgba(7, 27, 51, 0.12);
+            --shadow-lg: 0 32px 96px rgba(7, 27, 51, 0.18);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* ========================================
+               RESET & BASE
+            ======================================== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 24px;
+            }
+        }
+
+        /* ========================================
+               LOADING SCREEN
+            ======================================== */
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-ring {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.08);
+            border-top-color: var(--gold);
+            animation: spin 1s linear infinite;
+        }
+
+        .loader-text {
+            color: rgba(255, 255, 255, 0.6);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-top: 28px;
+            font-weight: 500;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ========================================
+               CUSTOM CURSOR (premium)
+            ======================================== */
+        .cursor-dot {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99998;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background 0.3s;
+            opacity: 0;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-dot.visible {
+            opacity: 1;
+        }
+
+        .cursor-dot.hover {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            mix-blend-mode: normal;
+        }
+
+        @media (pointer: coarse) {
+            .cursor-dot {
+                display: none;
+            }
+        }
+
+        /* ========================================
+               SCROLL INDICATOR (hero)
+            ======================================== */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 500;
+            animation: float-down 2.4s ease-in-out infinite;
+        }
+
+        .scroll-indicator .line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3), transparent);
+        }
+
+        .scroll-indicator .mouse {
+            width: 24px;
+            height: 38px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .scroll-indicator .mouse::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 2px;
+            animation: scroll-wheel 2s ease-in-out infinite;
+        }
+
+        @keyframes scroll-wheel {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translateX(-50%) translateY(10px);
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes float-down {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(6px);
+            }
+        }
+
+        /* ========================================
+               NAVIGATION
+            ======================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            padding: 20px 0;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .navbar.scrolled {
+            padding: 12px 0;
+            background: rgba(7, 27, 51, 0.85);
+            backdrop-filter: blur(20px) saturate(1.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 22px;
+            color: var(--white);
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo .logo-accent {
+            color: var(--gold);
+        }
+
+        .nav-logo .logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), #f5d742);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: color 0.3s;
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--primary) !important;
+            padding: 10px 28px !important;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            font-size: 13px !important;
+            letter-spacing: 0.5px;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 4px 20px rgba(201, 162, 39, 0.3);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 32px rgba(201, 162, 39, 0.45);
+            background: #f5d742;
+            color: var(--primary) !important;
+        }
+
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 4px;
+            cursor: pointer;
+        }
+
+        .nav-hamburger span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: var(--white);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        .nav-hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .nav-hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 360px;
+                height: 100vh;
+                background: var(--primary);
+                flex-direction: column;
+                justify-content: center;
+                padding: 40px;
+                gap: 28px;
+                transition: right 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+                box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 18px;
+                color: rgba(255, 255, 255, 0.8);
+            }
+
+            .nav-links a:hover {
+                color: var(--white);
+            }
+
+            .nav-cta {
+                padding: 14px 36px !important;
+                font-size: 15px !important;
+            }
+
+            .nav-hamburger {
+                display: flex;
+                z-index: 10;
+            }
+
+            .navbar.scrolled .nav-hamburger span {
+                background: var(--white);
+            }
+        }
+
+        /* ========================================
+               HERO SECTION
+            ======================================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: var(--primary);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 80% 20%, rgba(14, 77, 164, 0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(201, 162, 39, 0.10) 0%, transparent 50%),
+                linear-gradient(135deg, var(--primary) 0%, #0a1a2e 100%);
+            z-index: 1;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 800' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* Animated geometric shapes */
+        .hero-shapes {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .hero-shapes .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.06;
+            background: var(--gold);
+            animation: float-shape 20s ease-in-out infinite alternate;
+        }
+
+        .hero-shapes .shape:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            top: -200px;
+            right: -100px;
+            animation-duration: 25s;
+        }
+
+        .hero-shapes .shape:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            bottom: -100px;
+            left: -100px;
+            background: var(--secondary);
+            animation-duration: 18s;
+            animation-delay: -5s;
+        }
+
+        .hero-shapes .shape:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            top: 40%;
+            left: 30%;
+            background: var(--accent);
+            animation-duration: 30s;
+            animation-delay: -10s;
+            opacity: 0.04;
+        }
+
+        @keyframes float-shape {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            33% {
+                transform: translate(30px, -20px) scale(1.05) rotate(5deg);
+            }
+            66% {
+                transform: translate(-20px, 30px) scale(0.95) rotate(-3deg);
+            }
+            100% {
+                transform: translate(10px, -10px) scale(1.02) rotate(2deg);
+            }
+        }
+
+        /* Particles canvas */
+        #particles-canvas {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            padding: 120px 0 100px;
+            width: 100%;
+        }
+
+        .hero-content .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text {
+            max-width: 700px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 20px 8px 12px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4ade80;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: clamp(44px, 6.5vw, 78px);
+            line-height: 1.08;
+            color: var(--white);
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--gold), #f5d742);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: clamp(16px, 1.2vw, 20px);
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 400;
+            max-width: 540px;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .hero-tagline {
+            display: flex;
+            gap: 32px;
+            margin: 24px 0 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-tagline span {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-tagline span::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0.6;
+        }
+
+        /* ========================================
+               BUTTONS — FIXED ALIGNMENT
+            ======================================== */
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 34px;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--gold), #f5d742);
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: 0.3px;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 8px 32px rgba(201, 162, 39, 0.35);
+            position: relative;
+            overflow: hidden;
+            min-height: 54px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .btn-primary .btn-content {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary .btn-content svg {
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #f5d742, var(--gold));
+            opacity: 0;
+            transition: opacity 0.4s;
+            border-radius: 50px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 48px rgba(201, 162, 39, 0.5);
+        }
+
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: var(--white);
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            min-height: 54px;
+            text-decoration: none;
+            cursor: pointer;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .btn-secondary .btn-content {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-3px);
+        }
+
+        /* Hero right - floating cards */
+        .hero-visual {
+            margin-top: 100px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+
+        .floating-card {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            min-width: 160px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+            animation: float-card 6s ease-in-out infinite alternate;
+            transition: transform 0.4s;
+        }
+
+        .floating-card:hover {
+            transform: scale(1.04) !important;
+        }
+
+        .floating-card:nth-child(1) {
+            top: 10%;
+            right: 0;
+            animation-delay: 0s;
+        }
+
+        .floating-card:nth-child(2) {
+            bottom: 20%;
+            left: 0;
+            animation-delay: -2s;
+        }
+
+        .floating-card:nth-child(3) {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -4s;
+            min-width: 200px;
+            padding: 28px 32px;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(201, 162, 39, 0.2);
+        }
+
+        .floating-card .card-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .floating-card .card-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.5px;
+        }
+
+        .floating-card .card-value .gold {
+            color: var(--gold);
+        }
+
+        .floating-card .card-sub {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 4px;
+        }
+
+        .floating-card .card-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        @keyframes float-card {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-16px) rotate(1.5deg);
+            }
+        }
+
+        /* Trust badges in hero */
+        .hero-trust {
+            position: absolute;
+            bottom: 100px;
+            left: 0;
+            right: 0;
+            z-index: 3;
+            padding: 20px 0;
+        }
+
+        .hero-trust .container {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .trust-item .icon {
+            font-size: 18px;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 992px) {
+            .hero-content .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text {
+                max-width: 100%;
+            }
+
+            .hero-sub {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-tagline {
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                min-height: 400px;
+            }
+
+            .floating-card:nth-child(1) {
+                top: 0;
+                right: 5%;
+            }
+            .floating-card:nth-child(2) {
+                bottom: 0;
+                left: 5%;
+            }
+            .floating-card:nth-child(3) {
+                top: 50%;
+                left: 50%;
+            }
+
+            .hero-trust {
+                position: relative;
+                bottom: auto;
+                padding: 20px 0 40px;
+            }
+
+            .hero-trust .container {
+                gap: 24px;
+            }
+
+            .scroll-indicator {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .floating-card {
+                padding: 14px 18px;
+                min-width: 120px;
+            }
+
+            .floating-card .card-value {
+                font-size: 18px;
+            }
+
+            .floating-card:nth-child(3) {
+                min-width: 150px;
+                padding: 20px 24px;
+            }
+
+            .hero-tagline {
+                gap: 16px;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+                gap: 12px;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+                white-space: normal;
+                min-height: 50px;
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+
+            .btn-primary .btn-content,
+            .btn-secondary .btn-content {
+                gap: 8px;
+            }
+
+            .btn-primary .btn-content svg {
+                width: 16px;
+                height: 16px;
+            }
+        }
+
+        /* ========================================
+               SECTION HEADERS
+            ======================================== */
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 64px;
+        }
+
+        .section-header .label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: clamp(32px, 4vw, 48px);
+            line-height: 1.12;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .section-header h2 .highlight {
+            color: var(--gold);
+        }
+
+        .section-header p {
+            color: var(--text);
+            opacity: 0.7;
+            font-size: 18px;
+            margin-top: 16px;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .section-header.light h2 {
+            color: var(--white);
+        }
+
+        .section-header.light p {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ========================================
+               ABOUT SECTION
+            ======================================== */
+        .about {
+            padding: 100px 0;
+            background: var(--bg);
+            position: relative;
+        }
+
+        .about .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-image .placeholder-content {
+            text-align: center;
+            padding: 40px;
+            color: rgba(255, 255, 255, 0.15);
+        }
+
+        .about-image .placeholder-content .icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.3;
+        }
+
+        .about-image .about-badge {
+            position: absolute;
+            bottom: 24px;
+            right: 24px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-sm);
+            padding: 16px 24px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .about-image .about-badge .num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .about-content h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: var(--text);
+            opacity: 0.75;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 32px;
+        }
+
+        .about-grid-item {
+            padding: 20px 24px;
+            background: var(--white);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(7, 27, 51, 0.04);
+            transition: all 0.4s;
+        }
+
+        .about-grid-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .about-grid-item .icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .about-grid-item h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .about-grid-item p {
+            font-size: 13px;
+            opacity: 0.6;
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 992px) {
+            .about .container {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .about-image {
+                min-height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content h3 {
+                font-size: 26px;
+            }
+        }
+
+        /* ========================================
+               BRANDS SECTION
+            ======================================== */
+        .brands {
+            padding: 100px 0;
+            background: var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brands::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(201, 162, 39, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .brand-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius);
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            backdrop-filter: blur(10px);
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(201, 162, 39, 0.06), transparent);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(201, 162, 39, 0.2);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+        }
+
+        .brand-card:hover::before {
+            opacity: 1;
+        }
+
+        .brand-card .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--white);
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-card .logo .accent {
+            color: var(--gold);
+        }
+
+        .brand-card .brand-sub {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-card .brand-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+            opacity: 0.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-card .glow {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(201, 162, 39, 0.1), transparent);
+            top: -20px;
+            right: -20px;
+            pointer-events: none;
+        }
+
+        /* ========================================
+               WHY CHOOSE US
+            ======================================== */
+        .why {
+            padding: 100px 0;
+            background: var(--bg);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        .why-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 40px 32px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(7, 27, 51, 0.04);
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .why-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .why-card:hover::after {
+            opacity: 1;
+        }
+
+        .why-card .icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .why-card h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .why-card p {
+            font-size: 15px;
+            color: var(--text);
+            opacity: 0.7;
+            line-height: 1.7;
+        }
+
+        /* ========================================
+               EXPORT MARKETS — IMPROVED VERSION
+            ======================================== */
+        .markets {
+            padding: 100px 0;
+            background: var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .markets::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 70%, rgba(14, 77, 164, 0.15), transparent 60%);
+            pointer-events: none;
+        }
+
+        .markets-map {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 48px;
+            aspect-ratio: 16/9;
+            background: rgba(255, 255, 255, 0.015);
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .markets-map svg {
+            width: 100%;
+            height: 100%;
+            padding: 12px;
+            display: block;
+        }
+
+        /* Route animations */
+        .route-path {
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-dasharray: 8 10;
+            animation: flow-route 3s linear infinite;
+        }
+
+        .route-path.gold {
+            stroke: rgba(201, 162, 39, 0.7);
+        }
+        .route-path.blue {
+            stroke: rgba(14, 77, 164, 0.6);
+        }
+
+        /* Glowing dot pulse */
+        .pulse-dot {
+            animation: pulse-dot-global 2.4s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .pulse-dot.delay-1 {
+            animation-delay: 0.4s;
+        }
+        .pulse-dot.delay-2 {
+            animation-delay: 0.8s;
+        }
+        .pulse-dot.delay-3 {
+            animation-delay: 1.2s;
+        }
+        .pulse-dot.delay-4 {
+            animation-delay: 1.6s;
+        }
+        .pulse-dot.delay-5 {
+            animation-delay: 2.0s;
+        }
+
+        @keyframes flow-route {
+            0% {
+                stroke-dashoffset: 200;
+            }
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes pulse-dot-global {
+            0%,
+            100% {
+                r: 4;
+                opacity: 1;
+            }
+            50% {
+                r: 14;
+                opacity: 0.2;
+            }
+        }
+
+        /* Static glow behind dots */
+        .glow-ring {
+            fill: var(--gold);
+            opacity: 0.15;
+            animation: breathe 3s ease-in-out infinite;
+        }
+
+        @keyframes breathe {
+            0%,
+            100% {
+                opacity: 0.1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.25;
+                transform: scale(1.1);
+            }
+        }
+
+        .markets-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .markets-tag {
+            padding: 8px 20px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .markets-tag:hover {
+            border-color: var(--gold);
+            color: var(--white);
+            background: rgba(201, 162, 39, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* ========================================
+               STATISTICS
+            ======================================== */
+        .stats {
+            padding: 80px 0;
+            background: var(--bg);
+            border-top: 1px solid rgba(7, 27, 51, 0.04);
+            border-bottom: 1px solid rgba(7, 27, 51, 0.04);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 20px;
+        }
+
+        .stat-item .number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(40px, 5vw, 60px);
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .stat-item .number .gold {
+            color: var(--gold);
+        }
+
+        .stat-item .label {
+            font-size: 15px;
+            color: var(--text);
+            opacity: 0.6;
+            font-weight: 400;
+            margin-top: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .stat-item .suffix {
+            font-size: 28px;
+            color: var(--gold);
+            font-weight: 300;
+        }
+
+        /* ========================================
+               CTA SECTION
+            ======================================== */
+        .cta {
+            padding: 100px 0;
+            background: var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 80% 50%, rgba(201, 162, 39, 0.08), transparent 50%),
+                radial-gradient(ellipse at 20% 50%, rgba(14, 77, 164, 0.10), transparent 50%);
+            pointer-events: none;
+        }
+
+        .cta .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .cta h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(34px, 4.5vw, 52px);
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -1px;
+            line-height: 1.12;
+            margin-bottom: 20px;
+        }
+
+        .cta h2 .highlight {
+            color: var(--gold);
+        }
+
+        .cta p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto 36px;
+        }
+
+        .cta .btn-primary {
+            font-size: 17px;
+            padding: 16px 44px;
+            min-height: 58px;
+        }
+
+        .cta .btn-primary .arrow {
+            transition: transform 0.3s;
+        }
+
+        .cta .btn-primary:hover .arrow {
+            transform: translateX(6px);
+        }
+
+        @media (max-width: 768px) {
+            .cta .btn-primary {
+                width: 100%;
+                justify-content: center;
+                padding: 14px 24px;
+                font-size: 15px;
+                min-height: 52px;
+                white-space: normal;
+            }
+        }
+
+        /* ========================================
+               CONTACT PREVIEW
+            ======================================== */
+        .contact-preview {
+            padding: 100px 0;
+            background: var(--bg);
+        }
+
+        .contact-preview .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: stretch;
+        }
+
+        .contact-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 48px 40px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(7, 27, 51, 0.04);
+        }
+
+        .contact-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .contact-card .sub {
+            color: var(--text);
+            opacity: 0.6;
+            font-size: 15px;
+            margin-bottom: 28px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(7, 27, 51, 0.04);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-item .icon {
+            font-size: 20px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(7, 27, 51, 0.04);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .contact-item .info {
+            flex: 1;
+        }
+
+        .contact-item .info .label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text);
+            opacity: 0.4;
+            font-weight: 600;
+        }
+
+        .contact-item .info .value {
+            font-weight: 500;
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        .contact-item .info .value a {
+            color: var(--primary);
+            transition: color 0.3s;
+        }
+
+        .contact-item .info .value a:hover {
+            color: var(--gold);
+        }
+
+        .contact-form {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 48px 40px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(7, 27, 51, 0.04);
+        }
+
+        .contact-form h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            opacity: 0.7;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(7, 27, 51, 0.08);
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.10);
+            background: var(--white);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group .btn-primary {
+            width: 100%;
+            justify-content: center;
+            padding: 16px;
+            font-size: 16px;
+            min-height: 56px;
+        }
+
+        @media (max-width: 992px) {
+            .contact-preview .container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-card,
+            .contact-form {
+                padding: 32px 24px;
+            }
+
+            .form-group .btn-primary {
+                padding: 14px;
+                font-size: 15px;
+                min-height: 52px;
+            }
+        }
+
+        /* ========================================
+               FOOTER
+            ======================================== */
+        .footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 60px 0 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            margin-bottom: 32px;
+        }
+
+        .footer-brand .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .footer-brand .logo .gold {
+            color: var(--gold);
+        }
+
+        .footer-brand p {
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 320px;
+            opacity: 0.6;
+        }
+
+        .footer-col h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 16px;
+            letter-spacing: 0.3px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-col ul a {
+            font-size: 14px;
+            opacity: 0.6;
+            transition: all 0.3s;
+        }
+
+        .footer-col ul a:hover {
+            opacity: 1;
+            color: var(--gold);
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 13px;
+            opacity: 0.4;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 16px;
+        }
+
+        .footer-socials a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.3s;
+            opacity: 0.5;
+        }
+
+        .footer-socials a:hover {
+            opacity: 1;
+            border-color: var(--gold);
+            background: rgba(201, 162, 39, 0.08);
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* ========================================
+               BACK TO TOP
+            ======================================== */
+        .back-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            z-index: 999;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .back-top:hover {
+            transform: translateY(-4px);
+            background: var(--gold);
+            color: var(--primary);
+            box-shadow: 0 12px 40px rgba(201, 162, 39, 0.3);
+        }
+
+        /* ========================================
+               SCROLL REVEAL
+            ======================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 {
+            transition-delay: 0.1s;
+        }
+        .reveal-delay-2 {
+            transition-delay: 0.2s;
+        }
+        .reveal-delay-3 {
+            transition-delay: 0.3s;
+        }
+        .reveal-delay-4 {
+            transition-delay: 0.4s;
+        }
+        .reveal-delay-5 {
+            transition-delay: 0.5s;
+        }
+
+        /* ========================================
+               RESPONSIVE FINE-TUNE
+            ======================================== */
+        @media (max-width: 576px) {
+            .brands-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .brand-card {
+                padding: 24px 16px;
+            }
+
+            .brand-card .logo {
+                font-size: 16px;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+
+            .stat-item .number {
+                font-size: 32px;
+            }
+
+            .markets-map {
+                aspect-ratio: 1/1;
+            }
+        }
+
+        /* ========================================
+               GLASS REFLECTION EFFECT
+            ======================================== */
+        .glass-reflection {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-reflection::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg,
+                    transparent 40%,
+                    rgba(255, 255, 255, 0.03) 45%,
+                    rgba(255, 255, 255, 0.06) 50%,
+                    rgba(255, 255, 255, 0.03) 55%,
+                    transparent 60%);
+            pointer-events: none;
+            transform: translateX(-100%);
+            transition: transform 0.8s;
+        }
+
+        .glass-reflection:hover::before {
+            transform: translateX(100%);
+        }
+
+        /* ========================================
+               ANIMATED DIVIDER
+            ======================================== */
+        .section-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(7, 27, 51, 0.06), transparent);
+            margin: 0;
+        }
+
+        .section-divider.light {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+        }
+
+        /* ========================================
+               UTILITIES
+            ======================================== */
+        .text-gold {
+            color: var(--gold);
+        }
+        .text-primary {
+            color: var(--primary);
+        }
+        .text-white {
+            color: var(--white);
+        }
+        .text-center {
+            text-align: center;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .mt-32 {
+            margin-top: 32px;
+        }
+        .mb-16 {
+            margin-bottom: 16px;
+        }
+        .mb-32 {
+            margin-bottom: 32px;
+        }
+
+        /* ========================================
+               CONTACT PAGE (inline since all-in-one)
+            ======================================== */
+        .contact-page {
+            padding: 140px 0 100px;
+            background: var(--bg);
+        }
+
+        .contact-page .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: stretch;
+        }
+
+        @media (max-width: 992px) {
+            .contact-page .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ========================================
+               MAP PLACEHOLDER
+            ======================================== */
+        .map-placeholder {
+            width: 100%;
+            height: 200px;
+            border-radius: var(--radius-sm);
+            background: var(--primary);
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    LOADING SCREEN
+    ============================================ -->
+    <div id="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">AUTO EXPERTS</div>
+    </div>
+
+    <!-- ============================================
+    CUSTOM CURSOR
+    ============================================ -->
+    <div class="cursor-dot" id="cursor"></div>
+
+    <!-- ============================================
+    NAVIGATION
+    ============================================ -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">A</span>
+                AUTO<span class="logo-accent">EXPERTS</span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#brands">Brands</a></li>
+                <li><a href="#why">Why Us</a></li>
+                <li><a href="#markets">Markets</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="nav-cta">Request Quote</a></li>
+            </ul>
+
+            <div class="nav-hamburger" id="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+    HERO
+    ============================================ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+        <canvas id="particles-canvas"></canvas>
+
+        <div class="hero-content">
+            <div class="container">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <span class="dot"></span>
+                        Global Wholesale Supplier
+                    </div>
+
+                    <h1>
+                        Your Trusted Source for<br />
+                        <span class="highlight">Genuine American</span> Auto Parts
+                    </h1>
+
+                    <p class="hero-sub">
+                        Wholesale Supplier of Genuine MOPAR, Motorcraft, GM &amp; ACDelco Parts
+                    </p>
+
+                    <div class="hero-tagline">
+                        <span>Genuine Parts</span>
+                        <span>Competitive Pricing</span>
+                        <span>Reliable Global Supply</span>
+                    </div>
+
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn-primary">
+                            <span class="btn-content">
+                                Request Wholesale Quote
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </span>
+                        </a>
+                        <a href="#about" class="btn-secondary">
+                            <span class="btn-content">Learn More</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="floating-card">
+                        <div class="card-icon">⚡</div>
+                        <div class="card-label">Genuine Parts</div>
+                        <div class="card-value">100%</div>
+                        <div class="card-sub">OEM Quality</div>
+                    </div>
+                    <div class="floating-card">
+                        <div class="card-icon">🌍</div>
+                        <div class="card-label">Global Export</div>
+                        <div class="card-value">40+</div>
+                        <div class="card-sub">Countries</div>
+                    </div>
+                    <div class="floating-card">
+                        <div class="card-icon">🏆</div>
+                        <div class="card-label">Trusted Since</div>
+                        <div class="card-value"><span class="gold">2010</span></div>
+                        <div class="card-sub">Dubai, UAE</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trust badges -->
+        <!-- <div class="hero-trust">
+            <div class="container">
+                <span class="trust-item"><span class="icon">✓</span> Genuine OEM Parts</span>
+                <span class="trust-item"><span class="icon">✓</span> Wholesale Pricing</span>
+                <span class="trust-item"><span class="icon">✓</span> Worldwide Shipping</span>
+                <span class="trust-item"><span class="icon">✓</span> Jebel Ali Free Zone</span>
+            </div>
+        </div> -->
+
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+            <span>Scroll</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    ABOUT
+    ============================================ -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-image reveal">
+                <div class="placeholder-content">
+                    <div class="icon">🚗</div>
+                    <div style="font-size:18px;font-weight:600;color:rgba(255,255,255,0.3);">AUTO EXPERTS FZE</div>
+                    <div style="font-size:13px;opacity:0.3;margin-top:8px;">Dubai · Jebel Ali Free Zone</div>
+                </div>
+                <div class="about-badge">
+                    <span class="num">10+</span>
+                    Years of Excellence
+                </div>
+            </div>
+
+            <div class="about-content reveal reveal-delay-1">
+                <div class="section-header" style="text-align:left;margin:0 0 24px 0;max-width:100%;">
+                    <span class="label">About Us</span>
+                    <h2 style="font-size:clamp(28px,3.5vw,40px);">Global Leader in <span class="highlight">Genuine</span> Automotive Parts</h2>
+                </div>
+
+                <p>
+                    AUTO EXPERTS FZE is a Dubai-based B2B company specializing in the wholesale supply
+                    and worldwide export of Genuine American Automotive Spare Parts. Operating from the
+                    strategic Jebel Ali Free Zone, we serve a global network of importers, dealers, and
+                    fleet companies with uncompromising quality and reliability.
+                </p>
+
+                <p>
+                    Our commitment to <strong>genuine parts</strong>, competitive wholesale pricing, and
+                    fast response times has made us a trusted partner for businesses across 40+ countries.
+                </p>
+
+                <div class="about-grid">
+                    <div class="about-grid-item">
+                        <div class="icon">🎯</div>
+                        <h4>Mission</h4>
+                        <p>To deliver genuine American auto parts with speed, integrity, and global reach.</p>
+                    </div>
+                    <div class="about-grid-item">
+                        <div class="icon">👁</div>
+                        <h4>Vision</h4>
+                        <p>To be the world's most trusted wholesale supplier of genuine automotive parts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ============================================
+    BRANDS
+    ============================================ -->
+    <section class="brands" id="brands">
+        <div class="container">
+            <div class="section-header light reveal">
+                <span class="label">Featured Brands</span>
+                <h2>Premium <span class="highlight">Genuine</span> Parts Portfolio</h2>
+                <p>We supply only 100% genuine OEM parts from the world's most trusted American automotive brands.</p>
+            </div>
+
+            <div class="brands-grid">
+                <div class="brand-card reveal reveal-delay-1 glass-reflection">
+                    <div class="glow"></div>
+                    <div class="brand-icon">🏎</div>
+                    <div class="logo">MOPAR<span class="accent">®</span></div>
+                    <div class="brand-sub">Genuine Parts</div>
+                </div>
+                <div class="brand-card reveal reveal-delay-2 glass-reflection">
+                    <div class="glow"></div>
+                    <div class="brand-icon">🚙</div>
+                    <div class="logo">Dodge<span class="accent">®</span></div>
+                    <div class="brand-sub">Parts</div>
+                </div>
+                <div class="brand-card reveal reveal-delay-3 glass-reflection">
+                    <div class="glow"></div>
+                    <div class="brand-icon">🧭</div>
+                    <div class="logo">Jeep<span class="accent">®</span></div>
+                    <div class="brand-sub">Parts</div>
+                </div>
+                <div class="brand-card reveal reveal-delay-4 glass-reflection">
+                    <div class="glow"></div>
+                    <div class="brand-icon">🚘</div>
+                    <div class="logo">Chrysler<span class="accent">®</span></div>
+                    <div class="brand-sub">Parts</div>
+                </div>
+                <div class="brand-card reveal reveal-delay-5 glass-reflection">
+                    <div class="glow"></div>
+                    <div class="brand-icon">🛻</div>
+                    <div class="logo">RAM<span class="accent">®</span></div>
+                    <div class="brand-sub">Parts</div>
+                </div>
+                <div class="brand-card reveal reveal-delay-1 glass-reflection">
+                    <div class="glow"></div>
+                    <div class="brand-icon">⚡</div>
+                    <div class="logo">SRT<span class="accent">®</span></div>
+                    <div class="brand-sub">Parts</div>
+                </div>
+                <div class="brand-card reveal reveal-delay-2 glass-reflection">
+                    <div class="glow"></div>
+                    <div class="brand-icon">🚗</div>
+                    <div class="logo">Ford<span class="accent">®</span></div>
+                    <div class="brand-sub">Genuine Parts</div>
+                </div>
+                <div class="brand-card reveal reveal-delay-3 glass-reflection">
+                    <div class="glow"></div>
+                    <div class="brand-icon">🔧</div>
+                    <div class="logo">Motorcraft<span class="accent">®</span></div>
+                    <div class="brand-sub">Genuine Parts</div>
+                </div>
+                <div class="brand-card reveal reveal-delay-4 glass-reflection">
+                    <div class="glow"></div>
+                    <div class="brand-icon">🏁</div>
+                    <div class="logo">GM<span class="accent">®</span></div>
+                    <div class="brand-sub">Genuine Parts</div>
+                </div>
+                <div class="brand-card reveal reveal-delay-5 glass-reflection">
+                    <div class="glow"></div>
+                    <div class="brand-icon">🔩</div>
+                    <div class="logo">ACDelco<span class="accent">®</span></div>
+                    <div class="brand-sub">Genuine Parts</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    WHY CHOOSE US
+    ============================================ -->
+    <section class="why" id="why">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="label">Why Choose Us</span>
+                <h2>Built on <span class="highlight">Trust</span> &amp; Excellence</h2>
+                <p>Every partnership begins with reliability. Here's why global buyers choose AUTO EXPERTS FZE.</p>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card reveal reveal-delay-1 glass-reflection">
+                    <div class="icon">✅</div>
+                    <h4>Genuine Parts Only</h4>
+                    <p>100% OEM genuine American automotive parts. No counterfeit, no compromises.</p>
+                </div>
+                <div class="why-card reveal reveal-delay-2 glass-reflection">
+                    <div class="icon">💰</div>
+                    <h4>Competitive Wholesale Prices</h4>
+                    <p>Volume-based pricing designed for dealers, importers, and fleet operators worldwide.</p>
+                </div>
+                <div class="why-card reveal reveal-delay-3 glass-reflection">
+                    <div class="icon">⚡</div>
+                    <h4>Fast Response</h4>
+                    <p>24-hour response time on all inquiries. Your business moves at the speed of trust.</p>
+                </div>
+                <div class="why-card reveal reveal-delay-4 glass-reflection">
+                    <div class="icon">🌍</div>
+                    <h4>Global Export Experience</h4>
+                    <p>Exporting to 40+ countries with seamless logistics and customs expertise.</p>
+                </div>
+                <div class="why-card reveal reveal-delay-5 glass-reflection">
+                    <div class="icon">📦</div>
+                    <h4>Reliable Supply Chain</h4>
+                    <p>Strategic inventory and supply network ensuring consistent availability.</p>
+                </div>
+                <div class="why-card reveal reveal-delay-1 glass-reflection">
+                    <div class="icon">🤝</div>
+                    <h4>Professional Customer Service</h4>
+                    <p>Dedicated support team with deep industry knowledge and a commitment to excellence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    EXPORT MARKETS — IMPROVED VERSION
+    ============================================ -->
+    <section class="markets" id="markets">
+        <div class="container">
+            <div class="section-header light reveal">
+                <span class="label">Export Markets</span>
+                <h2>Global Reach, <span class="highlight">Local Trust</span></h2>
+                <p>Supplying genuine American automotive parts to businesses across six continents.</p>
+            </div>
+
+            <div class="markets-map reveal">
+                <svg viewBox="0 0 800 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+                        </pattern>
+                        <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#C9A227" stop-opacity="0.3"/>
+                            <stop offset="100%" stop-color="#C9A227" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Grid background -->
+                    <rect width="800" height="450" fill="url(#grid)" rx="16"/>
+
+                    <!-- Subtle globe rings -->
+                    <circle cx="400" cy="225" r="180" stroke="rgba(255,255,255,0.03)" stroke-width="1" stroke-dasharray="4 8" />
+                    <circle cx="400" cy="225" r="120" stroke="rgba(255,255,255,0.02)" stroke-width="1" stroke-dasharray="2 6" />
+
+                    <!-- CENTRAL HUB: Dubai -->
+                    <circle cx="400" cy="240" r="60" fill="url(#hubGlow)" />
+                    <circle cx="400" cy="240" r="12" fill="#C9A227" />
+                    <circle cx="400" cy="240" r="6" fill="#F5D742" />
+                    <!-- Pulsing ring around Dubai -->
+                    <circle cx="400" cy="240" r="6" fill="none" stroke="#C9A227" stroke-width="2" opacity="0.6">
+                        <animate attributeName="r" values="6;30;6" dur="3s" repeatCount="indefinite" />
+                        <animate attributeName="opacity" values="0.8;0;0.8" dur="3s" repeatCount="indefinite" />
+                    </circle>
+
+                    <!-- EXPORT ROUTES (Animated Dashed Lines) -->
+                    <!-- To USA -->
+                    <path d="M 390 230 Q 250 120 140 160" class="route-path gold" />
+                    <!-- To Europe -->
+                    <path d="M 395 235 Q 370 100 330 110" class="route-path gold" style="animation-delay:0.5s;" />
+                    <!-- To Asia -->
+                    <path d="M 410 235 Q 540 120 620 160" class="route-path blue" style="animation-delay:1s;" />
+                    <!-- To Africa -->
+                    <path d="M 395 250 Q 380 320 340 340" class="route-path gold" style="animation-delay:1.5s;" />
+                    <!-- To South America -->
+                    <path d="M 390 245 Q 280 350 220 370" class="route-path blue" style="animation-delay:2s;" />
+                    <!-- To Australia -->
+                    <path d="M 405 245 Q 560 360 660 380" class="route-path gold" style="animation-delay:2.5s;" />
+
+                    <!-- DESTINATION NODES -->
+                    <!-- USA -->
+                    <circle cx="140" cy="160" r="18" fill="rgba(201,162,39,0.08)" class="glow-ring" />
+                    <circle cx="140" cy="160" r="6" fill="#C9A227" />
+                    <circle cx="140" cy="160" r="6" fill="#C9A227" class="pulse-dot" />
+                    <text x="140" y="148" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9" font-family="Poppins, sans-serif" font-weight="500">USA</text>
+
+                    <!-- Europe -->
+                    <circle cx="330" cy="110" r="18" fill="rgba(201,162,39,0.08)" class="glow-ring" />
+                    <circle cx="330" cy="110" r="6" fill="#C9A227" />
+                    <circle cx="330" cy="110" r="6" fill="#C9A227" class="pulse-dot delay-1" />
+                    <text x="330" y="98" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9" font-family="Poppins, sans-serif" font-weight="500">EUROPE</text>
+
+                    <!-- Asia -->
+                    <circle cx="620" cy="160" r="18" fill="rgba(14,77,164,0.08)" class="glow-ring" />
+                    <circle cx="620" cy="160" r="6" fill="#0E4DA4" />
+                    <circle cx="620" cy="160" r="6" fill="#0E4DA4" class="pulse-dot delay-2" />
+                    <text x="620" y="148" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9" font-family="Poppins, sans-serif" font-weight="500">ASIA</text>
+
+                    <!-- Africa -->
+                    <circle cx="340" cy="340" r="18" fill="rgba(201,162,39,0.08)" class="glow-ring" />
+                    <circle cx="340" cy="340" r="6" fill="#C9A227" />
+                    <circle cx="340" cy="340" r="6" fill="#C9A227" class="pulse-dot delay-3" />
+                    <text x="340" y="328" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9" font-family="Poppins, sans-serif" font-weight="500">AFRICA</text>
+
+                    <!-- South America -->
+                    <circle cx="220" cy="370" r="18" fill="rgba(14,77,164,0.08)" class="glow-ring" />
+                    <circle cx="220" cy="370" r="6" fill="#0E4DA4" />
+                    <circle cx="220" cy="370" r="6" fill="#0E4DA4" class="pulse-dot delay-4" />
+                    <text x="220" y="358" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9" font-family="Poppins, sans-serif" font-weight="500">S. AMERICA</text>
+
+                    <!-- Australia -->
+                    <circle cx="660" cy="380" r="18" fill="rgba(201,162,39,0.08)" class="glow-ring" />
+                    <circle cx="660" cy="380" r="6" fill="#C9A227" />
+                    <circle cx="660" cy="380" r="6" fill="#C9A227" class="pulse-dot delay-5" />
+                    <text x="660" y="368" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9" font-family="Poppins, sans-serif" font-weight="500">AUSTRALIA</text>
+
+                    <!-- Central Label -->
+                    <text x="400" y="278" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-size="10" font-family="Poppins, sans-serif" letter-spacing="2" font-weight="500">DUBAI · UAE</text>
+                </svg>
+            </div>
+
+            <div class="markets-tags reveal">
+                <span class="markets-tag">🇦🇪 GCC</span>
+                <span class="markets-tag">🇸🇦 Middle East</span>
+                <span class="markets-tag">🇨🇳 Asia</span>
+                <span class="markets-tag">🇩🇪 Europe</span>
+                <span class="markets-tag">🇿🇦 Africa</span>
+                <span class="markets-tag">🇺🇸 North America</span>
+                <span class="markets-tag">🇧🇷 South America</span>
+                <span class="markets-tag">🌐 Worldwide</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    STATISTICS
+    ============================================ -->
+    <section class="stats" id="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <div class="number"><span class="counter" data-target="1000">0</span><span class="suffix">+</span></div>
+                    <div class="label">Products Available</div>
+                </div>
+                <div class="stat-item reveal reveal-delay-1">
+                    <div class="number"><span class="counter" data-target="40">0</span><span class="suffix">+</span></div>
+                    <div class="label">Countries Served</div>
+                </div>
+                <div class="stat-item reveal reveal-delay-2">
+                    <div class="number"><span class="counter" data-target="24">0</span><span class="suffix">h</span></div>
+                    <div class="label">Response Time</div>
+                </div>
+                <div class="stat-item reveal reveal-delay-3">
+                    <div class="number"><span class="counter" data-target="100">0</span><span class="suffix">%</span></div>
+                    <div class="label">Genuine Parts</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    CTA
+    ============================================ -->
+    <section class="cta" id="cta">
+        <div class="container">
+            <div class="reveal">
+                <h2>Looking for <span class="highlight">Genuine</span> American Auto Parts?</h2>
+                <p>
+                    Contact AUTO EXPERTS FZE today for reliable wholesale supply and
+                    worldwide export solutions.
+                </p>
+                <a href="#contact" class="btn-primary">
+                    <span class="btn-content">
+                        Request Wholesale Quote
+                        <span class="arrow">→</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    CONTACT
+    ============================================ -->
+    <section class="contact-preview" id="contact">
+        <div class="container">
+            <div class="contact-card reveal">
+                <h3>📬 Get in Touch</h3>
+                <p class="sub">Reach out to our team for wholesale inquiries and global supply solutions.</p>
+
+                <div class="contact-item">
+                    <div class="icon">🏢</div>
+                    <div class="info">
+                        <div class="label">Company</div>
+                        <div class="value">AUTO EXPERTS FZE</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">📍</div>
+                    <div class="info">
+                        <div class="label">Address</div>
+                        <div class="value">Jebel Ali Free Zone, Dubai, United Arab Emirates</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">📞</div>
+                    <div class="info">
+                        <div class="label">Phone / WhatsApp</div>
+                        <div class="value"><a href="tel:+447774106350">+44 7774 106350</a></div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">📱</div>
+                    <div class="info">
+                        <div class="label">UAE Phone</div>
+                        <div class="value"><a href="tel:+971508719109">+971 50 871 9109</a></div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">✉️</div>
+                    <div class="info">
+                        <div class="label">Email</div>
+                        <div class="value"><a href="mailto:info@autoexpertsfze.com">info@autoexpertsfze.com</a></div>
+                    </div>
+                </div>
+
+                <div class="map-placeholder">
+                    📍 Jebel Ali Free Zone · Dubai
+                </div>
+            </div>
+
+            <div class="contact-form reveal reveal-delay-1">
+                <h3>Send an Inquiry</h3>
+                <form id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Your full name" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="you@company.com" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+971 50 123 4567" />
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Tell us about your wholesale requirements..." rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn-primary">
+                            <span class="btn-content">
+                                Send Inquiry
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12 5 19 12 12 19"/>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">AUTO<span class="gold">EXPERTS</span></div>
+                    <p>Wholesale supplier of genuine American automotive spare parts. Exporting worldwide from Dubai, UAE.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#brands">Brands</a></li>
+                        <li><a href="#why">Why Us</a></li>
+                        <li><a href="#markets">Markets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:+447774106350">+44 7774 106350</a></li>
+                        <li><a href="tel:+971508719109">+971 50 871 9109</a></li>
+                        <li><a href="mailto:info@autoexpertsfze.com">info@autoexpertsfze.com</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Location</h4>
+                    <ul>
+                        <li>Jebel Ali Free Zone</li>
+                        <li>Dubai, UAE</li>
+                        <li style="opacity:0.4;font-size:13px;">Mon–Fri · 9:00 – 18:00</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 AUTO EXPERTS FZE. All rights reserved.</span>
+                <div class="footer-socials">
+                    <a href="#" aria-label="LinkedIn">in</a>
+                    <a href="#" aria-label="Twitter">𝕏</a>
+                    <a href="#" aria-label="YouTube">▶</a>
+                    <a href="#" aria-label="WhatsApp">💬</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    BACK TO TOP
+    ============================================ -->
+    <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+    <!-- ============================================
+    SCRIPTS
+    ============================================ -->
+    <script>
+        // ============================================
+        // LOADING SCREEN
+        // ============================================
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => loader.classList.add('hidden'), 600);
+        });
+
+        // ============================================
+        // CUSTOM CURSOR
+        // ============================================
+        const cursor = document.getElementById('cursor');
+        let cursorVisible = false;
+
+        document.addEventListener('mousemove', (e) => {
+            if (!cursorVisible) {
+                cursor.classList.add('visible');
+                cursorVisible = true;
+            }
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        document.addEventListener('mouseleave', () => {
+            cursor.classList.remove('visible');
+            cursorVisible = false;
+        });
+
+        document.querySelectorAll('a, button, .brand-card, .why-card, .floating-card, .contact-item').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // ============================================
+        // NAVIGATION
+        // ============================================
+        const navbar = document.getElementById('navbar');
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ============================================
+        // PARTICLES (Canvas)
+        // ============================================
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let w, h;
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            w = canvas.width;
+            h = canvas.height;
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * w;
+                this.y = Math.random() * h;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.speedY = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.4 + 0.1;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > w) this.speedX *= -1;
+                if (this.y < 0 || this.y > h) this.speedY *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(201, 162, 39, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 80; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, w, h);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            // draw connections
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(201, 162, 39, ${0.04 * (1 - dist / 120)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        animateParticles();
+
+        // ============================================
+        // SCROLL REVEAL (Intersection Observer)
+        // ============================================
+        const reveals = document.querySelectorAll('.reveal');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        reveals.forEach(el => observer.observe(el));
+
+        // ============================================
+        // ANIMATED COUNTERS
+        // ============================================
+        const counters = document.querySelectorAll('.counter');
+        let countersAnimated = false;
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !countersAnimated) {
+                    countersAnimated = true;
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        let current = 0;
+                        const increment = target / 60;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                counter.textContent = target;
+                                clearInterval(timer);
+                            } else {
+                                counter.textContent = Math.floor(current);
+                            }
+                        }, 20);
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelector('.stats').querySelectorAll('.stat-item').forEach(el => {
+            counterObserver.observe(el);
+        });
+
+        // ============================================
+        // BACK TO TOP
+        // ============================================
+        const backTop = document.getElementById('backTop');
+
+        window.addEventListener('scroll', () => {
+            backTop.classList.toggle('visible', window.scrollY > 600);
+        });
+
+        backTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ============================================
+        // CONTACT FORM
+        // ============================================
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('.btn-primary');
+            const original = btn.innerHTML;
+            btn.innerHTML = '<span class="btn-content">✓ Sent!</span>';
+            btn.style.background = 'linear-gradient(135deg, #4ade80, #22c55e)';
+            setTimeout(() => {
+                btn.innerHTML = original;
+                btn.style.background = '';
+                e.target.reset();
+            }, 2500);
+        });
+
+        // ============================================
+        // SMOOTH SCROLL FOR ANCHOR LINKS
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ============================================
+        // PARALLAX (hero shapes)
+        // ============================================
+        document.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.hero-shapes .shape');
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            shapes.forEach((shape, i) => {
+                const factor = (i + 1) * 0.3;
+                shape.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
+            });
+        });
+
+        // ============================================
+        // MAGNETIC BUTTONS (subtle)
+        // ============================================
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                const dist = Math.sqrt(x * x + y * y);
+                const maxDist = 80;
+                if (dist < maxDist) {
+                    const strength = 1 - dist / maxDist;
+                    btn.style.transform =
+                        `translate(${x * strength * 0.08}px, ${y * strength * 0.08}px) scale(1.02)`;
+                } else {
+                    btn.style.transform = '';
+                }
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = '';
+            });
+        });
+
+        console.log('🚗 AUTO EXPERTS FZE — Premium Corporate Website');
+        console.log('🔧 Genuine American Automotive Spare Parts | Wholesale & Export');
+    </script>
+
+</body>
+</html>
